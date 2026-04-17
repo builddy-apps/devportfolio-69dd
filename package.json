@@ -1,0 +1,16 @@
+{
+  "name": "glassfolio",
+  "version": "1.0.0",
+  "description": "A stunning dark glassmorphism portfolio with animated hero, project showcase, skills visualization, and contact form",
+  "type": "module",
+  "main": "backend/server.js",
+  "scripts": {
+    "start": "node backend/server.js",
+    "dev": "node --watch backend/server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.0",
+    "better-sqlite3": "^11.6.0",
+    "cors": "^2.8.5"
+  }
+}

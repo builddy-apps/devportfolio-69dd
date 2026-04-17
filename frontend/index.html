@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GlassFolio - Modern Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#f0f9ff', 100: '#e0f2fe', 200: '#bae6fd', 300: '#7dd3fc',
+                            400: '#38bdf8', 500: '#0ea5e9', 600: '#0284c7', 700: '#0369a1',
+                            800: '#075985', 900: '#0c4a6e', 950: '#082f49'
+                        },
+                        glass: {
+                            light: 'rgba(255, 255, 255, 0.7)',
+                            dark: 'rgba(15, 23, 42, 0.7)',
+                            border: 'rgba(255, 255, 255, 0.2)'
+                        }
+                    },
+                    animation: {
+                        'fade-in': 'fade-in 0.4s ease-out forwards',
+                        'scale-in': 'scale-in 0.2s ease-out forwards',
+                        'slide-up': 'slide-up 0.3s ease-out forwards',
+                        'shimmer': 'shimmer 1.5s infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                        'blob': 'blob 7s infinite',
+                        'blink': 'blink 1s step-end infinite'
+                    },
+                    keyframes: {
+                        'fade-in': { 'from': { opacity: '0', transform: 'translateY(8px)' }, 'to': { opacity: '1', transform: 'translateY(0)' } },
+                        'scale-in': { 'from': { opacity: '0', transform: 'scale(0.95)' }, 'to': { opacity: '1', transform: 'scale(1)' } },
+                        'slide-up': { 'from': { opacity: '0', transform: 'translateY(16px)' }, 'to': { opacity: '1', transform: 'translateY(0)' } },
+                        'shimmer': { '0%': { backgroundPosition: '-200% 0' }, '100%': { backgroundPosition: '200% 0' } },
+                        'float': { '0%, 100%': { transform: 'translateY(0)' }, '50%': { transform: 'translateY(-20px)' } },
+                        'blob': { '0%': { transform: 'translate(0px, 0px) scale(1)' }, '33%': { transform: 'translate(30px, -50px) scale(1.1)' }, '66%': { transform: 'translate(-20px, 20px) scale(0.9)' }, '100%': { transform: 'translate(0px, 0px) scale(1)' } },
+                        'blink': { '0%, 100%': { opacity: '1' }, '50%': { opacity: '0' } }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass { background: rgba(255, 255, 255, 0.7); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.2); }
+        .glass-dark { background: rgba(15, 23, 42, 0.7); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.1); }
+        .glass-input { background: rgba(255, 255, 255, 0.5); backdrop-filter: blur(5px); }
+        .dark .glass-input { background: rgba(15, 23, 42, 0.5); }
+        .stagger-1 { animation-delay: 0.05s; opacity: 0; } .stagger-2 { animation-delay: 0.1s; opacity: 0; }
+        .stagger-3 { animation-delay: 0.15s; opacity: 0; } .stagger-4 { animation-delay: 0.2s; opacity: 0; }
+        .stagger-5 { animation-delay: 0.25s; opacity: 0; }
+    </style>
+</head>
+<body class="min-h-screen bg-slate-50 dark:bg-slate-950 transition-colors overflow-x-hidden">
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-40 transition-all duration-300">
+        <div class="mx-auto max-w-6xl flex items-center justify-between px-4 h-16">
+            <a href="#home" class="text-xl font-bold tracking-tight text-slate-900 dark:text-white">
+                <span class="text-primary-500">Glass</span>Folio
+            </a>
+            <nav class="hidden md:flex items-center gap-1">
+                <a href="#home" class="nav-link px-4 py-2 text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white rounded-md hover:bg-white/50 dark:hover:bg-slate-800/50 transition-all">Home</a>
+                <a href="#projects" class="nav-link px-4 py-2 text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white rounded-md hover:bg-white/50 dark:hover:bg-slate-800/50 transition-all">Projects</a>
+                <a href="#skills" class="nav-link px-4 py-2 text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white rounded-md hover:bg-white/50 dark:hover:bg-slate-800/50 transition-all">Skills</a>
+                <a href="#contact" class="nav-link px-4 py-2 text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white rounded-md hover:bg-white/50 dark:hover:bg-slate-800/50 transition-all">Contact</a>
+            </nav>
+            <div class="flex items-center gap-2">
+                <button onclick="toggleDark()" class="p-2 rounded-lg text-slate-500 hover:text-slate-900 dark:hover:text-white hover:bg-white/50 dark:hover:bg-slate-800/50 transition-all" aria-label="Toggle dark mode">
+                    <svg class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                    <svg class="w-5 h-5 dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+                </button>
+                <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg text-slate-500 hover:text-slate-900 dark:hover:text-white hover:bg-white/50 dark:hover:bg-slate-800/50 transition-all" aria-label="Open menu">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                </button>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden glass dark:glass-dark">
+            <nav class="flex flex-col px-4 py-2">
+                <a href="#home" class="mobile-nav-link px-4 py-3 text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white rounded-md hover:bg-white/50 dark:hover:bg-slate-800/50 transition-all">Home</a>
+                <a href="#projects" class="mobile-nav-link px-4 py-3 text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white rounded-md hover:bg-white/50 dark:hover:bg-slate-800/50 transition-all">Projects</a>
+                <a href="#skills" class="mobile-nav-link px-4 py-3 text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white rounded-md hover:bg-white/50 dark:hover:bg-slate-800/50 transition-all">Skills</a>
+                <a href="#contact" class="mobile-nav-link px-4 py-3 text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white rounded-md hover:bg-white/50 dark:hover:bg-slate-800/50 transition-all">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <section id="home" class="relative min-h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 overflow-hidden">
+            <div class="blob absolute top-20 left-20 w-72 h-72 bg-primary-400/30 rounded-full blur-3xl animate-blob"></div>
+            <div class="blob absolute top-40 right-20 w-96 h-96 bg-purple-400/30 rounded-full blur-3xl animate-blob" style="animation-delay: 2s;"></div>
+            <div class="blob absolute bottom-20 left-1/3 w-80 h-80 bg-pink-400/30 rounded-full blur-3xl animate-blob" style="animation-delay: 4s;"></div>
+        </div>
+        <div class="relative z-10 text-center px-4 max-w-4xl mx-auto">
+            <h1 class="text-4xl md:text-6xl font-bold text-slate-900 dark:text-white mb-6 animate-fade-in stagger-1">
+                Hi, I'm <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary-500 to-purple-500">John Doe</span>
+            </h1>
+            <p class="text-xl md:text-2xl text-slate-600 dark:text-slate-400 mb-4 animate-fade-in stagger-2 h-8">
+                <span id="typing-text"></span><span class="animate-blink text-primary-500">|</span>
+            </p>
+            <p class="text-base text-slate-500 dark:text-slate-500 mb-8 max-w-2xl mx-auto animate-fade-in stagger-3">
+                Crafting beautiful, responsive, and user-friendly web experiences with modern technologies.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center animate-fade-in stagger-4">
+                <a href="#projects" class="px-6 py-3 bg-primary-600 hover:bg-primary-700 text-white font-medium rounded-xl shadow-lg hover:shadow-primary-500/25 transition-all active:scale-95">View My Work</a>
+                <a href="#contact" class="px-6 py-3 glass dark:glass-dark text-slate-900 dark:text-white font-medium rounded-xl hover:bg-white/80 dark:hover:bg-slate-800/80 transition-all active:scale-95">Get In Touch</a>
+            </div>
+        </div>
+        <a href="#projects" class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-float">
+            <svg class="w-6 h-6 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/></svg>
+        </a>
+    </section>
+
+    <section id="projects" class="py-20 px-4">
+        <div class="mx-auto max-w-6xl">
+            <h2 class="text-3xl md:text-4xl font-bold text-slate-900 dark:text-white text-center mb-4 reveal-on-scroll">Featured Projects</h2>
+            <p class="text-slate-500 dark:text-slate-400 text-center mb-10 max-w-2xl mx-auto reveal-on-scroll">A collection of my recent work spanning web applications, tools, and creative projects.</p>
+            <div class="flex flex-wrap justify-center gap-3 mb-10 reveal-on-scroll">
+                <button data-filter="all" class="filter-btn active px-5 py-2 text-sm font-medium rounded-full transition-all bg-primary-600 text-white shadow-lg shadow-primary-500/25">All</button>
+                <button data-filter="Web App" class="filter-btn px-5 py-2 text-sm font-medium rounded-full transition-all text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800">Web App</button>
+                <button data-filter="Productivity" class="filter-btn px-5 py-2 text-sm font-medium rounded-full transition-all text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800">Productivity</button>
+                <button data-filter="Tool" class="filter-btn px-5 py-2 text-sm font-medium rounded-full transition-all text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800">Tool</button>
+            </div>
+            <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="space-y-4 animate-pulse">
+                    <div class="h-48 bg-slate-200 dark:bg-slate-800 rounded-xl"></div>
+                    <div class="h-4 bg-slate-200 dark:bg-slate-800 rounded w-3/4"></div>
+                    <div class="h-4 bg-slate-200 dark:bg-slate-800 rounded w-1/2"></div>
+                </div>
+                <div class="space-y-4 animate-pulse">
+                    <div class="h-48 bg-slate-200 dark:bg-slate-800 rounded-xl"></div>
+                    <div class="h-4 bg-slate-200 dark:bg-slate-800 rounded w-3/4"></div>
+                    <div class="h-4 bg-slate-200 dark:bg-slate-800 rounded w-1/2"></div>
+                </div>
+                <div class="space-y-4 animate-pulse">
+                    <div class="h-48 bg-slate-200 dark:bg-slate-800 rounded-xl"></div>
+                    <div class="h-4 bg-slate-200 dark:bg-slate-800 rounded w-3/4"></div>
+                    <div class="h-4 bg-slate-200 dark:bg-slate-800 rounded w-1/2"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills" class="py-20 px-4 bg-slate-100/50 dark:bg-slate-900/50">
+        <div class="mx-auto max-w-4xl">
+            <h2 class="text-3xl md:text-4xl font-bold text-slate-900 dark:text-white text-center mb-4 reveal-on-scroll">Skills & Expertise</h2>
+            <p class="text-slate-500 dark:text-slate-400 text-center mb-12 max-w-2xl mx-auto reveal-on-scroll">Technologies and tools I use to bring ideas to life.</p>
+            <div class="space-y-8">
+                <div class="reveal-on-scroll">
+                    <h3 class="text-lg font-semibold text-slate-900 dark:text-white mb-4">Frontend Development</h3>
+                    <div class="space-y-4">
+                        <div class="skill-bar">
+                            <div class="flex justify-between mb-1"><span class="text-sm text-slate-600 dark:text-slate-400">HTML/CSS</span><span class="text-sm text-primary-500 font-medium">95%</span></div>
+                            <div class="h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden"><div class="skill-progress h-full bg-gradient-to-r from-primary-500 to-purple-500 rounded-full transition-all duration-1000 ease-out w-0" data-width="95"></div></div>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="flex justify-between mb-1"><span class="text-sm text-slate-600 dark:text-slate-400">JavaScript/TypeScript</span><span class="text-sm text-primary-500 font-medium">90%</span></div>
+                            <div class="h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden"><div class="skill-progress h-full bg-gradient-to-r from-primary-500 to-purple-500 rounded-full transition-all duration-1000 ease-out w-0" data-width="90"></div></div>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="flex justify-between mb-1"><span class="text-sm text-slate-600 dark:text-slate-400">React/Vue</span><span class="text-sm text-primary-500 font-medium">85%</span></div>
+                            <div class="h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden"><div class="skill-progress h-full bg-gradient-to-r from-primary-500 to-purple-500 rounded-full transition-all duration-1000 ease-out w-0" data-width="85"></div></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="reveal-on-scroll">
+                    <h3 class="text-lg font-semibold text-slate-900 dark:text-white mb-4">Backend Development</h3>
+                    <div class="space-y-4">
+                        <div class="skill-bar">
+                            <div class="flex justify-between mb-1"><span class="text-sm text-slate-600 dark:text-slate-400">Node.js/Express</span><span class="text-sm text-primary-500 font-medium">88%</span></div>
+                            <div class="h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden"><div class="skill-progress h-full bg-gradient-to-r from-primary-500 to-purple-500 rounded-full transition-all duration-1000 ease-out w-0" data-width="88"></div></div>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="flex justify-between mb-1"><span class="text-sm text-slate-600 dark:text-slate-400">Python/Django</span><span class="text-sm text-primary-500 font-medium">75%</span></div>
+                            <div class="h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden"><div class="skill-progress h-full bg-gradient-to-r from-primary-500 to-purple-500 rounded-full transition-all duration-1000 ease-out w-0" data-width="75"></div></div>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="flex justify-between mb-1"><span class="text-sm text-slate-600 dark:text-slate-400">SQL/NoSQL</span><span class="text-sm text-primary-500 font-medium">80%</span></div>
+                            <div class="h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden"><div class="skill-progress h-full bg-gradient-to-r from-primary-500 to-purple-500 rounded-full transition-all duration-1000 ease-out w-0" data-width="80"></div></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="reveal-on-scroll">
+                    <h3 class="text-lg font-semibold text-slate-900 dark:text-white mb-4">Design & Tools</h3>
+                    <div class="space-y-4">
+                        <div class="skill-bar">
+                            <div class="flex justify-between mb-1"><span class="text-sm text-slate-600 dark:text-slate-400">Tailwind CSS</span><span class="text-sm text-primary-500 font-medium">95%</span></div>
+                            <div class="h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden"><div class="skill-progress h-full bg-gradient-to-r from-primary-500 to-purple-500 rounded-full transition-all duration-1000 ease-out w-0" data-width="95"></div></div>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="flex justify-between mb-1"><span class="text-sm text-slate-600 dark:text-slate-400">Figma</span><span class="text-sm text-primary-500 font-medium">82%</span></div>
+                            <div class="h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden"><div class="skill-progress h-full bg-gradient-to-r from-primary-500 to-purple-500 rounded-full transition-all duration-1000 ease-out w-0" data-width="82"></div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-20 px-4">
+        <div class="mx-auto max-w-2xl">
+            <h2 class="text-3xl md:text-4xl font-bold text-slate-900 dark:text-white text-center mb-4 reveal-on-scroll">Get In Touch</h2>
+            <p class="text-slate-500 dark:text-slate-400 text-center mb-10 max-w-lg mx-auto reveal-on-scroll">Have a project in mind or just want to chat? Feel free to reach out!</p>
+            <form id="contact-form" class="glass dark:glass-dark rounded-2xl p-6 md:p-8 shadow-xl reveal-on-scroll">
+                <div class="space-y-5">
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Name</label>
+                        <input type="text" name="name" placeholder="Your name" class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 glass-input text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all" required />
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Email</label>
+                        <input type="email" name="email" placeholder="your@email.com" class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 glass-input text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all" required />
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Subject</label>
+                        <input type="text" name="subject" placeholder="What's this about?" class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 glass-input text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all" />
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Message</label>
+                        <textarea name="message" rows="5" placeholder="Your message..." class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 glass-input text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all resize-none" required></textarea>
+                    </div>
+                    <p id="contact-error" class="text-sm text-red-500 hidden"></p>
+                    <button type="submit" class="w-full py-3 bg-primary-600 hover:bg-primary-700 text-white font-medium rounded-xl shadow-lg hover:shadow-primary-500/25 transition-all active:scale-95 flex items-center justify-center gap-2">
+                        <span id="submit-text">Send Message</span>
+                        <svg id="submit-spinner" class="w-5 h-5 animate-spin hidden" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <footer class="py-8 px-4 border-t border-slate-200 dark:border-slate-800">
+        <div class="mx-auto max-w-6xl flex flex-col md:flex-row items-center justify-between gap-4">
+            <p class="text-slate-500 dark:text-slate-400 text-sm">© 2024 GlassFolio. Built with ❤️</p>
+            <div class="flex items-center gap-4">
+                <a href="#" class="text-slate-400 hover:text-primary-500 transition-colors" aria-label="GitHub">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                </a>
+                <a href="#" class="text-slate-400 hover:text-primary-500 transition-colors" aria-label="LinkedIn">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                </a>
+                <a href="#" class="text-slate-400 hover:text-primary-500 transition-colors" aria-label="Twitter">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <div id="toast" class="fixed bottom-4 right-4 z-50 hidden">
+        <div class="flex items-center gap-3 px-4 py-3 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 shadow-lg animate-slide-up">
+            <svg id="toast-icon" class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+            <span class="text-sm font-medium" id="toast-msg">Action completed</span>
+        </div>
+    </div>
+
+    <script>
+        function toggleDark() {
+            document.documentElement.classList.toggle('dark');
+            localStorage.setItem('theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+        }
+        if (localStorage.getItem('theme') === 'dark' || (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        }
+    </script>
+    <script src="app.js" defer></script>
+    <script src="animations.js" defer></script>
+    <script src="navbar.js" defer></script>
+    <script src="projects.js" defer></script>
+</body>
+</html>
